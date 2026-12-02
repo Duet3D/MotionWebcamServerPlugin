@@ -15,6 +15,18 @@ To configure this service in DWC, go to the `Settings` -> `Webcam` page and make
 - Set `Update interval` to `0`
 - Go to the `Job` -> `Webcam` page to see your live stream
 
+## No picture although the plugin is started
+
+The `motion` package comes with its own `motion.service`. If that service is running, it holds the camera and port 8081, and the instance started by this plugin gets neither.
+
+With DSF 3.6.5 / 3.7.1 or newer the service is masked when the plugin installs the `motion` package. This is not done if the package was installed before the plugin, or if the plugin was installed as a Debian package. In that case run
+
+```
+sudo systemctl mask --now motion.service
+```
+
+and restart the plugin.
+
 ## Build instructions
 
 Create a ZIP file of every file in the `src` directory and make sure `plugin.json` is at the root level. Once created, the ZIP can be installed as a third-party plugin.

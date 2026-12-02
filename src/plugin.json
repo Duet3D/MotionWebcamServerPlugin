@@ -2,7 +2,7 @@
   "id": "MotionWebcamServer",
   "name": "Motion Webcam Server",
   "author": "Duet3D Ltd",
-  "version": "3.7.0",
+  "version": "3.7.1",
   "license": "GPL-2.0-only",
   "homepage": "https://github.com/Duet3D/MotionWebcamServerPlugin",
   "sbcRequired": true,
@@ -11,6 +11,7 @@
   "sbcOutputRedirected": false,
   "sbcConfigFiles": ["motion.conf"],
   "sbcPackageDependencies": ["motion"],
+  "sbcMaskedUnits": ["motion.service"],
   "sbcPermissions": ["launchProcesses", "networkAccess", "webcamAccess", "readSystem"],
   "tags": [
     "motion",
